@@ -1,1 +1,1 @@
-欢迎访问 SCLauncherLoader 的 Wiki
+遇到问题请务必务必务必仔细阅读WiKi!
