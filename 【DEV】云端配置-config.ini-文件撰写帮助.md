@@ -13,27 +13,31 @@ PingList=mirrors.tuna.tsinghua.edu.cn|sm.myapp.com
 NetDownload=https://sm.myapp.com/original/Drivers/dotnetfx45_full_x86_x64.exe
 [Java]
 AllowVersion=8|11|16
+VersionTips=Java8：相对稳定 || Java11：稳定 || Java16：推荐
+DefaultVersion=11
 [Launcher]
 LauncherType=zip
-LauncherDownload=https://gitee.com/shutdown_craft/sclauncher/attach_files/860577/download/Shutdown_craft%E6%95%B4%E5%90%88%E5%8C%85.7z
+LauncherDownload=https://gitee.com/shutdownstudio/sclauncher/attach_files/894298/download/Launcher.zip
 [Program]
 LowestVersion=101
+ReleasesLink=https://gitee.com/shutdownstudio/sclauncher-loader/releases
 BlackVersion=100
 BlackMessage=safHuKOsdjEuMC4w08nT2rG7tvHS4teq1NijrM/W1Nq4w7Dmsb7S0bG7t+K9+6Gj1K2w5s/C1NjBtL3To7podHRwczovL2dpdGVlLmNvbS9zaHV0ZG93bl9jcmFmdC9zY2xhdW5jaGVyLWxvYWRlcqGjyOe5+8T6srvKx7TTIHh4yO28/tSwIM/C1Ni1xKOsx9LI7bz+xL/CvLD8uqwgc2V0dXAuaW5pIM7EvP6jrMT6v8nE3NDo0qrBqs+1xPrPwtTYsb7I7bz+tcTH/rXAtcTM4bmp1d+how==
 ```
 
 ### 正文
  **[Prepare]节点 - 步骤: 准备** 
-1. PingList:只支持以“|”为分隔符。不可大于两个，否则程序会因为数组越界崩溃。使用PING命令，若失败会提示是否终止运行
+1. PingList:只支持以“|”为分隔符。必须包含两个，否则程序会因为数组越界崩溃。检查使用PING命令，只PING一次，若失败会提示是否终止运行
 
  **[Net]节点 - 步骤: 补全环境** 
-1. NetDownload：.Net下载地址
+1. NetDownload：一般无须更改此项 || .Net下载链接(直链)
 
  **[Java]节点 - 步骤: 检察环境** 
-1. AllowVersion： 允许选择安装的Java版本，PS:主要是因为有些MOD不能使用太高的Java才制作的
+1. AllowVersion：允许选择安装的Java版本。分隔符可以是任意内容，程序检查时仅会查找输入内容能否在此配置项中被找到
+PS:主要是因为有些MOD不能使用太高的Java才制作的
 
  **[Launcher]节点 - 步骤: 准备启动器** 
-1. LauncherType：下载链接最终下载到的是.zip还是.exe，只能填写"zip"或"exe"。zip选项会自动解压文件(仅支持解压rar及zip文件)；exe会运行程序，exe程序使用CMD启动。无论何种方式，请确保文件解压后所有文件在本程序运行目录Temp文件夹下的Launcher文件夹内，程序会自动复制所有文件到程序运行目录
+1. LauncherType：最终下载到的启动器文件是否为.exe，填写非"exe"会使用7zip自动解压文件(仅支持7zip可解压的压缩格式)；exe会运行程序，exe程序使用CMD指令启动，用户需要手动进行解压。无论何种方式，请确保文件解压后所有文件在本程序 运行目录>SCLL>Temp>Launcher文件夹内，程序会自动复制Launcher文件夹下所有文件到程序运行目录
 2. LauncherDownload: 启动器下载链接，必须为直链！！！不要填什么网盘链接，程序不会自动为你打开网盘页面，只会把网盘页面保存为html
 
  **[Program]节点 - 步骤: 初始化** 
